@@ -1,0 +1,37 @@
+# Environment variables and secrets (NEVER commit API keys to git)
+.env
+.env.local
+.env.*.local
+*.env
+
+# Vector Database local storage
+chroma_db/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs and scratch files
+*.log
+scratch/

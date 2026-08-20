@@ -1,0 +1,30 @@
+# DevInsight Technical Architecture Specification & Operations Guide
+
+## Overview
+DevInsight is an autonomous engineering research assistant CLI tool designed to streamline technical investigations, codebase documentation retrieval, code verification, and real-time technical web search.
+
+## System Architecture
+DevInsight utilizes a ReAct agentic workflow built on top of LangChain and LangGraph. The core components consist of:
+1. VectorStore Module (ChromaDB + SentenceTransformers / OpenAI Embeddings)
+2. Tooling Suite (Internal RAG Tool, Python REPL Executor Tool, DuckDuckGo Web Search Tool)
+3. Agent Orchestrator (Tool-calling ReAct Agent with verbosity and step-by-step reasoning)
+4. CLI REPL User Interface (Interactive terminal interface using Rich formatting)
+
+## Vector Ingestion & Chunking Parameters
+- Chunk Size: 500 characters
+- Chunk Overlap: 50 characters
+- Supported Formats: `.pdf`, `.txt`, `.md`
+- Vector Store Directory: `./chroma_db`
+- Document Directory: `./data/docs`
+
+## Coding Guidelines & Engineering Standards
+- All Python functions must include Google-style docstrings and explicit type hints.
+- Exception handling must be granular: wrap document ingestion, vector retrieval, and code execution in explicit `try-except` blocks.
+- The Python Executor Tool operates in a sandboxed execution context to capture standard output (`stdout`) and standard error (`stderr`).
+- Safety Protocol: Web search query parameters must be sanitized before execution.
+
+## Deployment & Execution Procedures
+To run DevInsight locally:
+1. Copy `.env.example` to `.env` and fill in your API keys (`OPENAI_API_KEY` or `GEMINI_API_KEY`).
+2. Install requirements using `pip install -r requirements.txt`.
+3. Launch the agent using `python src/main.py`.
